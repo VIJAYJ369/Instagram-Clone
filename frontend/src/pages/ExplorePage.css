@@ -1,0 +1,101 @@
+.explore-page {
+  max-width: 935px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.explore-page__search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.explore-page__search-input {
+  flex: 1;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  border: none;
+}
+.explore-page__search-input::placeholder { color: var(--text-secondary); }
+
+.explore-page__search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.explore-page__user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+.explore-page__user:hover { background: var(--bg-secondary); }
+.explore-page__username { font-weight: 600; font-size: 14px; }
+.explore-page__fullname { font-size: 13px; color: var(--text-secondary); }
+.explore-page__loading, .explore-page__empty {
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 32px;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.explore-grid__skeleton {
+  aspect-ratio: 1;
+  border-radius: 0;
+}
+
+.explore-grid__item {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.explore-grid__item--featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.explore-grid__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.explore-grid__item:hover .explore-grid__img { transform: scale(1.04); }
+
+.explore-grid__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.explore-grid__item:hover .explore-grid__overlay { opacity: 1; }
+
+@media (max-width: 600px) {
+  .explore-page { padding: 16px 0; }
+  .explore-page__search-bar { margin: 0 16px 16px; }
+  .explore-grid__item--featured { grid-column: span 1; grid-row: span 1; }
+}
